@@ -66,7 +66,7 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 
 	public List<String> getRulesets() throws CoreException {
 		final String[] rulesets = getParameterValue("rulesets", String[].class);
-		if (rulesets == null) {
+		if (rulesets == null || rulesets.length == 0) {
 			// no special rulesets configured - use the same defaults as the
 			// maven-pmd-plugin does
 			return Arrays.asList("/rulesets/java/maven-pmd-plugin-default.xml");
@@ -214,7 +214,7 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 		// now we need to filter out any excludeRoots from plugin configurations
 		List<File> excludeRootsFromConfig;
 		final File[] excludeRootsArray = getParameterValue("excludeRoots", File[].class);
-		if (excludeRootsArray == null) {
+		if (excludeRootsArray == null || excludeRootsArray.length == 0) {
 			excludeRootsFromConfig = Collections.emptyList();
 		} else {
 			excludeRootsFromConfig = Arrays.asList(excludeRootsArray);
