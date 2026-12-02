@@ -51,7 +51,7 @@ import org.slf4j.LoggerFactory;
 import com.basistech.m2e.code.quality.shared.AbstractMavenPluginConfigurationTranslator;
 import com.basistech.m2e.code.quality.shared.AbstractMavenPluginProjectConfigurator;
 import com.basistech.m2e.code.quality.shared.MavenPluginWrapper;
-import net.sf.eclipsecs.core.config.ICheckConfiguration;
+import net.sf.eclipsecs.core.config.CheckConfiguration;
 import net.sf.eclipsecs.core.projectconfig.FileMatchPattern;
 import net.sf.eclipsecs.core.projectconfig.FileSet;
 import net.sf.eclipsecs.core.projectconfig.ProjectConfigurationWorkingCopy;
@@ -177,7 +177,7 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 	}
 
 	public void updateCheckConfigWithIncludeExcludePatterns(final ProjectConfigurationWorkingCopy pcWorkingCopy,
-			final ICheckConfiguration checkCfg) throws CheckstylePluginException, CoreException {
+			final CheckConfiguration checkCfg) throws CheckstylePluginException, CoreException {
 		final FileSet fs = new FileSet("java-sources-" + sanitizeFilename(getExecutionId()), checkCfg);
 		fs.setEnabled(true);
 		// add fileset includes/excludes
