@@ -110,7 +110,7 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 
 	private URL getInlineRules() throws CoreException, CheckstylePluginException {
 		PlexusConfiguration config = getParameterValue("checkstyleRules", XmlPlexusConfiguration.class);
-		if (config == null) {
+		if (config == null || config.getChildCount() == 0) {
 			return null;
 		}
 		if (config.getChildCount() > 1) {
@@ -246,7 +246,7 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 
 	private URL getSuppressionsLocation() throws CoreException {
 		String suppressionsLocation = getParameterValue("suppressionsLocation", String.class);
-		if (suppressionsLocation == null) {
+		if (suppressionsLocation == null || suppressionsLocation.isEmpty()) {
 			suppressionsLocation = getParameterValue("suppressionsFile", String.class);
 		}
 		if (suppressionsLocation == null) {
@@ -258,7 +258,7 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 	private List<String> getSourceDirectories() throws CoreException {
 		final List<String> sourceDirectories = new ArrayList<>(getParameterList("sourceDirectories", String.class));
 		final String sourceDirectory = getParameterValue("sourceDirectory", String.class);
-		if (sourceDirectory != null) {
+		if (sourceDirectory != null && !sourceDirectory.isEmpty()) {
 			sourceDirectories.add(sourceDirectory);
 		}
 		if (sourceDirectories.isEmpty()) {
@@ -271,7 +271,7 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 		final List<String> testSourceDirectories = new ArrayList<>(
 				getParameterList("testSourceDirectories", String.class));
 		final String testSourceDirectory = getParameterValue("testSourceDirectory", String.class);
-		if (testSourceDirectory != null) {
+		if (testSourceDirectory != null && !testSourceDirectory.isEmpty()) {
 			testSourceDirectories.add(testSourceDirectory);
 		}
 		if (testSourceDirectories.isEmpty()) {

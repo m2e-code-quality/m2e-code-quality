@@ -29,6 +29,7 @@ import org.eclipse.core.resources.IProjectNature;
 import org.eclipse.core.resources.IResource;
 import org.eclipse.core.runtime.CoreException;
 import org.eclipse.core.runtime.IProgressMonitor;
+import org.eclipse.m2e.core.MavenPlugin;
 import org.eclipse.m2e.core.project.IMavenProjectFacade;
 import org.eclipse.m2e.core.project.MavenProjectChangedEvent;
 import org.eclipse.m2e.core.project.configurator.AbstractProjectConfigurator;
@@ -64,10 +65,11 @@ public abstract class AbstractMavenPluginProjectConfigurator<N extends IProjectN
 		this.associatedFileNames = associatedFileNames;
 	}
 
-	@Override
 	public <T> T getParameterValue(final MavenProject project, final String parameter, final Class<T> asType,
 			final MojoExecution mojoExecution, final IProgressMonitor monitor) throws CoreException {
-		return super.getParameterValue(project, parameter, asType, mojoExecution, monitor);
+		final IMavenProjectFacade projectFacade = MavenPlugin.getMavenProjectRegistry()
+			.getMavenProject(project.getGroupId(), project.getArtifactId(), project.getVersion());
+		return projectFacade.getMojoParameterValue(mojoExecution, parameter, asType, monitor);
 	}
 
 	protected MojoExecution findForkedExecution(final MojoExecution primary, final String groupId,

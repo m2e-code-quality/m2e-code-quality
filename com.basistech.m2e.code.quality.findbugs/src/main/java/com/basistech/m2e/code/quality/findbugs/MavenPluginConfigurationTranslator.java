@@ -79,8 +79,8 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 	public void setIncludeFilterFiles(final UserPreferences prefs) throws CoreException {
 		final String includeFilterFile = getParameterValue(INCLUDE_FILTER_FILE, String.class);
 		// don't do anything if null
-		if (includeFilterFile == null) {
-			LOG.debug("includeFilterFile is null");
+		if (includeFilterFile == null || includeFilterFile.isEmpty()) {
+			LOG.debug("includeFilterFile is null or empty");
 			return;
 		}
 		List<String> filterFiles = this.copyUrlResourcesToProject(includeFilterFile, FB_INCLUDE_FILTER_FILE);
@@ -100,8 +100,8 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 		LOG.debug("entering setExcludeFilterFiles");
 		final String excludeFilterFile = getParameterValue(EXCLUDE_FILTER_FILE, String.class);
 		// don't do anything if null
-		if (excludeFilterFile == null) {
-			LOG.debug("excludeFilterFile is null");
+		if (excludeFilterFile == null || excludeFilterFile.isEmpty()) {
+			LOG.debug("excludeFilterFile is null or empty");
 			return;
 		}
 
@@ -141,8 +141,8 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 	public void setBugCatagories(final UserPreferences prefs) throws CoreException {
 		final ProjectFilterSettings pfs = prefs.getFilterSettings();
 		final String bugCatagories = getParameterValue(BUG_CATEGORIES, String.class);
-		if (bugCatagories == null) {
-			LOG.debug("bugCatagories is null");
+		if (bugCatagories == null || bugCatagories.isEmpty()) {
+			LOG.debug("bugCatagories is null or empty");
 			return;
 		}
 		final List<String> addBugCatagoriesList = Arrays.asList(StringUtils.split(bugCatagories, ","));
@@ -173,8 +173,8 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 
 	public void setEffort(final UserPreferences prefs) throws CoreException {
 		String effort = getParameterValue(EFFORT, String.class);
-		if (effort == null) {
-			LOG.debug("effort is null");
+		if (effort == null || effort.isEmpty()) {
+			LOG.debug("effort is null or empty");
 			return;
 		}
 		// lowercase
@@ -202,8 +202,8 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 
 	public void setPriority(final UserPreferences prefs) throws CoreException {
 		final String priority = getParameterValue(PRIORITY, String.class);
-		if (priority == null) {
-			LOG.debug("priority is null");
+		if (priority == null || priority.isEmpty()) {
+			LOG.debug("priority is null or empty");
 			return;
 		}
 		try {
@@ -215,8 +215,8 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 
 	public void setOmitVisitors(final UserPreferences prefs) throws CoreException {
 		final String omitVisitors = getParameterValue(OMIT_VISITORS, String.class);
-		if (omitVisitors == null) {
-			LOG.debug("omitVisitors is null");
+		if (omitVisitors == null || omitVisitors.isEmpty()) {
+			LOG.debug("omitVisitors is null or empty");
 			return;
 		}
 		final List<String> detectorsList = Arrays.asList(StringUtils.split(omitVisitors, ","));
@@ -233,8 +233,8 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 
 	public void setThreshold(final UserPreferences prefs) throws CoreException {
 		final String threshold = getParameterValue(THRESHOLD, String.class);
-		if (threshold == null) {
-			LOG.debug("threshold is null");
+		if (threshold == null || threshold.isEmpty()) {
+			LOG.debug("threshold is null or empty");
 			return;
 		}
 		try {
@@ -246,7 +246,7 @@ public class MavenPluginConfigurationTranslator extends AbstractMavenPluginConfi
 
 	public void setVisitors(final UserPreferences prefs) throws CoreException {
 		final String visitors = getParameterValue(VISITORS, String.class);
-		if (visitors == null) {
+		if (visitors == null || visitors.isEmpty()) {
 			return;
 		}
 		final List<String> detectorsList = Arrays.asList(StringUtils.split(visitors, ","));
