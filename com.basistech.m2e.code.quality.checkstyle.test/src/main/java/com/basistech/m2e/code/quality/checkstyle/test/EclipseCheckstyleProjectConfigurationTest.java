@@ -23,12 +23,11 @@ import org.eclipse.core.runtime.CoreException;
 import org.junit.Test;
 
 import com.basistech.m2e.code.quality.shared.test.AbstractMavenProjectConfiguratorTestCase;
-
 import net.sf.eclipsecs.core.builder.CheckstyleBuilder;
 import net.sf.eclipsecs.core.builder.CheckstyleMarker;
 import net.sf.eclipsecs.core.jobs.RunCheckstyleOnFilesJob;
 import net.sf.eclipsecs.core.nature.CheckstyleNature;
-import net.sf.eclipsecs.core.projectconfig.IProjectConfiguration;
+import net.sf.eclipsecs.core.projectconfig.ProjectConfiguration;
 import net.sf.eclipsecs.core.projectconfig.ProjectConfigurationFactory;
 
 public class EclipseCheckstyleProjectConfigurationTest extends AbstractMavenProjectConfiguratorTestCase {
@@ -126,7 +125,7 @@ public class EclipseCheckstyleProjectConfigurationTest extends AbstractMavenProj
 		assertTrue(p.hasNature(NATURE_ID));
 		assertTrue(hasBuilder(p, BUILDER_ID));
 
-		IProjectConfiguration configuration = ProjectConfigurationFactory.getConfiguration(p);
+		ProjectConfiguration configuration = ProjectConfigurationFactory.getConfiguration(p);
 		assertEquals(2, configuration.getLocalCheckConfigurations().size());
 	}
 
@@ -140,7 +139,7 @@ public class EclipseCheckstyleProjectConfigurationTest extends AbstractMavenProj
 		assertTrue(hasBuilder(p, BUILDER_ID));
 
 		// still both configurations present
-		IProjectConfiguration configuration = ProjectConfigurationFactory.getConfiguration(p);
+		ProjectConfiguration configuration = ProjectConfigurationFactory.getConfiguration(p);
 		assertEquals(2, configuration.getLocalCheckConfigurations().size());
 	}
 
@@ -154,7 +153,7 @@ public class EclipseCheckstyleProjectConfigurationTest extends AbstractMavenProj
 		assertFalse(hasBuilder(p, BUILDER_ID));
 
 		// still both configurations present
-		IProjectConfiguration configuration = ProjectConfigurationFactory.getConfiguration(p);
+		ProjectConfiguration configuration = ProjectConfigurationFactory.getConfiguration(p);
 		assertEquals(2, configuration.getLocalCheckConfigurations().size());
 	}
 

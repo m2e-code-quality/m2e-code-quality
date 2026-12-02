@@ -35,12 +35,12 @@ import org.slf4j.LoggerFactory;
 import com.basistech.m2e.code.quality.shared.AbstractMavenPluginProjectConfigurator;
 import com.basistech.m2e.code.quality.shared.MavenPluginWrapper;
 import net.sf.eclipsecs.core.builder.CheckstyleMarker;
+import net.sf.eclipsecs.core.config.CheckConfiguration;
 import net.sf.eclipsecs.core.config.CheckConfigurationWorkingCopy;
-import net.sf.eclipsecs.core.config.ICheckConfiguration;
-import net.sf.eclipsecs.core.config.ICheckConfigurationWorkingSet;
+import net.sf.eclipsecs.core.config.CheckConfigurationWorkingSet;
 import net.sf.eclipsecs.core.config.ResolvableProperty;
+import net.sf.eclipsecs.core.config.configtypes.ConfigurationType;
 import net.sf.eclipsecs.core.config.configtypes.ConfigurationTypes;
-import net.sf.eclipsecs.core.config.configtypes.IConfigurationType;
 import net.sf.eclipsecs.core.nature.CheckstyleNature;
 import net.sf.eclipsecs.core.projectconfig.ProjectConfigurationFactory;
 import net.sf.eclipsecs.core.projectconfig.ProjectConfigurationWorkingCopy;
@@ -52,7 +52,7 @@ public class EclipseCheckstyleProjectConfigurator extends AbstractMavenPluginPro
 
 	private static final Logger LOG = LoggerFactory.getLogger(EclipseCheckstyleProjectConfigurator.class);
 
-	private static final IConfigurationType REMOTE_CONFIGURATION_TYPE = ConfigurationTypes.getByInternalName("remote");
+	private static final ConfigurationType REMOTE_CONFIGURATION_TYPE = ConfigurationTypes.getByInternalName("remote");
 
 	public EclipseCheckstyleProjectConfigurator() {
 		super(CheckstyleNature.NATURE_ID, CheckstyleMarker.MARKER_ID, ECLIPSE_CS_PREFS_FILE, ECLIPSE_CS_CACHE_FILENAME);
@@ -117,7 +117,7 @@ public class EclipseCheckstyleProjectConfigurator extends AbstractMavenPluginPro
 		// get the ruleset from configLocation
 		final URL ruleset = cfgTranslator.getRuleset();
 		// build or get the checkconfig
-		final ICheckConfiguration checkCfg = this.createOrGetCheckstyleConfig(pcWorkingCopy, ruleset,
+		final CheckConfiguration checkCfg = this.createOrGetCheckstyleConfig(pcWorkingCopy, ruleset,
 				cfgTranslator.getExecutionId());
 		// update filesets (include and exclude patterns)
 		cfgTranslator.updateCheckConfigWithIncludeExcludePatterns(pcWorkingCopy, checkCfg);
@@ -150,10 +150,10 @@ public class EclipseCheckstyleProjectConfigurator extends AbstractMavenPluginPro
 	 * Retrieve a pre-existing LocalCheckConfiguration for maven to eclipse-cs
 	 * integration, or create a new one
 	 */
-	private ICheckConfiguration createOrGetCheckstyleConfig(final ProjectConfigurationWorkingCopy pcWorkingCopy,
+	private CheckConfiguration createOrGetCheckstyleConfig(final ProjectConfigurationWorkingCopy pcWorkingCopy,
 			final URL ruleset, final String executionId) throws CheckstylePluginException {
 		final String configName = ECLIPSE_CS_PREFS_CONFIG_NAME + " " + executionId;
-		final ICheckConfigurationWorkingSet workingSet = pcWorkingCopy.getLocalCheckConfigWorkingSet();
+		final CheckConfigurationWorkingSet workingSet = pcWorkingCopy.getLocalCheckConfigWorkingSet();
 
 		CheckConfigurationWorkingCopy workingCopy = null;
 
