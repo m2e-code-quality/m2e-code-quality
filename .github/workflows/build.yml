@@ -18,6 +18,7 @@ on:
       - develop
       - '**'
       - '!gh-pages'
+  workflow_dispatch:
 
 jobs:
   # verify build on one node before multiple builds on different os are started
