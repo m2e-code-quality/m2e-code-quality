@@ -22,7 +22,6 @@ import org.apache.maven.plugin.PluginResolutionException;
 import org.apache.maven.project.MavenProject;
 import org.codehaus.plexus.classworlds.realm.ClassRealm;
 import org.codehaus.plexus.util.IOUtil;
-import org.codehaus.plexus.util.xml.Xpp3Dom;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.IResource;
 import org.eclipse.core.resources.IWorkspaceRoot;
@@ -80,8 +79,8 @@ public class AbstractMavenPluginConfigurationTranslator {
 	protected <T> T getParameterValue(final MojoExecution execution,
 			final ConfigurationContainer configurationContainer, final String parameter, final Class<T> asType)
 			throws CoreException {
-		return maven.getMojoParameterValue(mavenProject, parameter, asType, execution.getPlugin(),
-				configurationContainer, execution.getGoal(), monitor);
+		final IMavenProjectFacade projectFacade = MavenPlugin.getMavenProjectRegistry().getProject(project);
+		return projectFacade.getMojoParameterValue(execution, parameter, asType, monitor);
 	}
 
 	public <T> T getParameterValue(final String parameter, final Class<T> asType, final T defaultValue)
@@ -96,14 +95,8 @@ public class AbstractMavenPluginConfigurationTranslator {
 	@SuppressWarnings("unchecked")
 	public <T> List<T> getParameterList(final String parameter, @SuppressWarnings("unused") final Class<T> asType)
 			throws CoreException {
-		ConfigurationContainer executionClone = execution.clone();
-		Xpp3Dom configuration = (Xpp3Dom) executionClone.getConfiguration();
-		configuration = configuration != null ? configuration.getChild(parameter) : null;
-		if (configuration != null && configuration.getChildCount() > 0) {
-			configuration.setAttribute("default-value", "");
-		}
-		final List<T> list = maven.getMojoParameterValue(mavenProject, parameter, List.class, mojoExecution.getPlugin(),
-				executionClone, mojoExecution.getGoal(), monitor);
+		final IMavenProjectFacade projectFacade = MavenPlugin.getMavenProjectRegistry().getProject(project);
+		final List<T> list = projectFacade.getMojoParameterValue(mojoExecution, parameter, List.class, monitor);
 		if (list == null) {
 			return Collections.emptyList();
 		}
